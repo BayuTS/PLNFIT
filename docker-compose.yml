@@ -1,0 +1,25 @@
+#mkdir /home/docker-compose/
+#vi docker-compose.yml
+
+services:
+  mysql:
+    image: mysql:5.7.36
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: <password>
+      MYSQL_DATABASE: <nama_dbnya>
+      TZ: Asia/Jakarta
+    ports:
+      - 3306:3306
+    volumes:
+      - "data:/var/lib/mysql"
+      - "./config/mysqld.cnf:/etc/mysql/mysql.conf.d/mysqld.cnf"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10k"
+        max-file: "1"
+
+volumes:
+  data:
